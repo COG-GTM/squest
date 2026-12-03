@@ -22,12 +22,12 @@ To migrate from v1 to v2 if you were using the **resource tracking** feature:
 - Execute the resource tracker export script:
 
 ```bash
-docker compose exec -T django python3 manage.py export_resource_tracker_v1
+docker-compose exec -T django python3 manage.py export_resource_tracker_v1
 ```
 
 - Follow the upgrade documentation to bump your installation to `v2.X.X`
 - Execute the resource tracker import script: 
 
 ```bash
-docker compose exec -T django python3 manage.py import_resource_tracker_v1
+docker-compose exec -T django python3 manage.py import_resource_tracker_v1
 ```
