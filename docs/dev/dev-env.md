@@ -73,9 +73,11 @@ Initializing and installing python libraries with Poetry
 poetry install
 ```
 
-Go into the python virtual env
+Poetry installs the libraries into the `squest` pyenv virtual env activated above, so the next commands run in that env.
+Recent Poetry releases (2.0 and later, which `pip3 install poetry` installs) no longer include `poetry shell`.
+In a new terminal, activate the env again before running Squest commands:
 ```bash
-poetry shell
+pyenv activate squest
 ```
 
 Create the database with Django migration script
@@ -97,13 +99,13 @@ python manage.py insert_default_data
 
 Run Celery process for async tasks from a new terminal
 ```bash
-poetry shell
+pyenv activate squest
 celery -A service_catalog worker -l info
 ```
 
 Run Celery beat for periodic tasks from a new terminal
 ```bash
-poetry shell
+pyenv activate squest
 celery -A service_catalog worker --beat -l info
 ```
 
@@ -113,7 +115,7 @@ This next command should be executed from your IDE.
 
 Run django dev server
 ```bash
-poetry shell
+pyenv activate squest
 python manage.py runserver
 ```
 
@@ -123,7 +125,7 @@ Settings are placed into the `squest/settings.py` file which is a standard [Djan
 
 To clean all Celery pending tasks
 ```bash
-poetry shell
+pyenv activate squest
 celery -A restapi purge
 ```
 
@@ -131,7 +133,7 @@ celery -A restapi purge
 
 Run unit tests
 ```bash
-poetry shell
+pyenv activate squest
 python manage.py test
 ```
 
