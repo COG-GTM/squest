@@ -112,7 +112,7 @@ celery -A service_catalog worker --beat -l info
 ### Django integrated web server
 
 Run django dev server from a terminal where the env is active, or from your IDE with the
-`squest` env interpreter (`~/.pyenv/versions/squest/bin/python`), since IDE run configurations
+`squest` env interpreter (the path printed by `echo $(pyenv prefix squest)/bin/python`), since IDE run configurations
 do not load the pyenv shell setup used by `pyenv activate`.
 ```bash
 pyenv activate squest
