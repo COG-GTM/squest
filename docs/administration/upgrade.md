@@ -14,7 +14,7 @@ This documentation aims at explaining how to perform an upgrade of squest on new
 
 Stop all containers that use the Squest image
 ```bash
-docker-compose kill django celery-worker celery-beat
+docker compose kill django celery-worker celery-beat
 ```
 
 Starting from here, the maintenance page should appear automatically in place of the Squest app.
@@ -31,7 +31,7 @@ docker pull quay.io/hewlettpackardenterprise/squest:latest
 
 Start back containers
 ```bash
-docker-compose start django celery-worker celery-beat
+docker compose start django celery-worker celery-beat
 ```
 
 ## Using Kubernetes

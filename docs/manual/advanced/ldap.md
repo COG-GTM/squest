@@ -67,7 +67,7 @@ server (if LDAPS is used) in django and celery containers:
 
 Run docker compose with the ldap config
 ```bash
-docker-compose -f docker-compose.yml -f docker-compose.override.yml -f ldap.docker-compose.yml up
+docker compose -f docker-compose.yml -f docker-compose.override.yml -f ldap.docker-compose.yml up
 ```
 
 ### Kubernetes
