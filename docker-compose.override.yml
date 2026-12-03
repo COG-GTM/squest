@@ -1,4 +1,4 @@
-# this file is loaded automatically when running "docker-compose up"
+# this file is loaded automatically when running "docker compose up"
 services:
   nginx:
     ports:

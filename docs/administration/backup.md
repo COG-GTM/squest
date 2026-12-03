@@ -34,13 +34,13 @@ By default, backup is performed every day at 1 AM.
 
 Execute the command below against the celery-beat container:
 ```bash
-docker-compose exec celery-beat python manage.py dbbackup --clean
-docker-compose exec celery-beat python manage.py mediabackup --clean
+docker compose exec celery-beat python manage.py dbbackup --clean
+docker compose exec celery-beat python manage.py mediabackup --clean
 ```
 
 Get the backup list
 ```bash
-docker-compose exec celery-beat python manage.py listbackups
+docker compose exec celery-beat python manage.py listbackups
 ```
 
 Output example:
@@ -83,7 +83,7 @@ Files in this path need to be placed in a safe place.
 
 Start Squest services like for the initial deployment
 ```bash
-docker-compose up
+docker compose up
 ```
 
 Copy you backup files into the `squest_backup` mount point of your host
@@ -98,13 +98,13 @@ sudo cp ~/Desktop/squest_backup/* /var/lib/docker/volumes/squest_backup/_data/
 
 Check that the tool can list your backup files
 ```bash
-docker-compose exec celery-beat python manage.py listbackups
+docker compose exec celery-beat python manage.py listbackups
 ```
 
 Restore the database and media folder
 ```bash
-docker-compose exec celery-beat python manage.py dbrestore
-docker-compose exec celery-beat python manage.py mediarestore 
+docker compose exec celery-beat python manage.py dbrestore
+docker compose exec celery-beat python manage.py mediarestore 
 ```
 
 ## Using Kubernetes

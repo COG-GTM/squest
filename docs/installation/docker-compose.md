@@ -4,9 +4,9 @@
 
 The docker-compose based deployment is a good way to easily and quickly test Squest. This way of deploying is also stable enough to be used in production.
 
-To run the Squest application, execute the `docker-compose.yml` file:
+To run the Squest application, execute the `docker-compose.yml` file with Docker Compose v2 (the `docker compose` plugin):
 ```bash
-docker-compose up
+docker compose up
 ```
 
 Then connect with your web browser to [http://127.0.0.1:8080](http://127.0.0.1:8080)
@@ -72,7 +72,7 @@ ALLOWED_HOSTS=squest.domain.local
 
 Start docker compose with the TLS configuration:
 ```bash
-docker-compose -f docker-compose.yml -f tls.docker-compose.yml up
+docker compose -f docker-compose.yml -f tls.docker-compose.yml up
 ```
 
 The squest service is then reachable via HTTP and HTTPS standard ports (80/443).
