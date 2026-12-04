@@ -17,6 +17,8 @@ class InstanceList(SquestListCreateAPIView):
     def get_queryset(self):
         return Instance.get_queryset_for_user(self.request.user, 'service_catalog.view_instance').prefetch_related(
             "requester", "requester__profile", "resources", "requester__groups", "quota_scope", "service",
+            "resources__resource_attributes__attribute_definition", "quota_scope__roles",
+            "quota_scope__organization", "quota_scope__team__org",
         )
 
     def get_serializer_class(self):

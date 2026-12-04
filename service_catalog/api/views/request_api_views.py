@@ -22,7 +22,9 @@ class RequestList(SquestListAPIView):
             "instance__requester__groups", "instance__quota_scope", "instance__service",
             "operation__service", "approval_workflow_state", "approval_workflow_state__approval_workflow",
             "approval_workflow_state__current_step",
-            "approval_workflow_state__current_step__approval_step", "approval_workflow_state__approval_step_states"
+            "approval_workflow_state__current_step__approval_step", "approval_workflow_state__approval_step_states",
+            "instance__resources__resource_attributes__attribute_definition", "instance__quota_scope__roles",
+            "instance__quota_scope__organization", "instance__quota_scope__team__org",
         )
 
     def get_serializer_class(self):
